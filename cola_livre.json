@@ -1204,9 +1204,10 @@
     "tipo": "livre",
     "verite": 49,
     "decor": "lit",
-    "publicado": null,
+    "publicado": "2026-11-28T12:21:37Z",
     "musica": "leberch-calm-piano-586711.mp3",
     "duracion": 13.0,
-    "portada_ms": 1500
+    "portada_ms": 1500,
+    "media_id": "17924334753528625"
   }
 ]
