@@ -1,4 +1,4 @@
-"""Publie sur Instagram le Reel suivant de cola.json.
+"""Publie sur Instagram le Reel suivant de cola_livre.json (Reels « livre ouvert », puis lot des fêtes daté).
 
 Variables de entorno:
   IG_TOKEN        token de larga duración (API de Instagram con inicio de sesión de Instagram)
@@ -109,19 +109,36 @@ def main():
     with open(COLA, encoding="utf-8") as f:
         cola = json.load(f)
 
-    pendientes = [p for p in cola if not p.get("publicado") and p.get("verite") not in EXCLURE]
+    # Reels datés (« jour », lot des fêtes) : jamais publiés avant leur jour ; ceux d'un jour passé sont sautés,
+    # pour que chaque Reel reste aligné sur le calendrier (Noël le 25, nouvel an le 31…).
+    dry = os.environ.get("DRY_RUN") == "1"
+    aujourdhui = datetime.now(timezone.utc).astimezone(PARIS).date().isoformat()
+    attente = [p for p in cola if not p.get("publicado") and not p.get("saute") and p.get("verite") not in EXCLURE]
+    sautes = [p for p in attente if p.get("jour") and p["jour"] < aujourdhui]
+    if sautes:
+        print(f"{len(sautes)} Reel(s) daté(s) d'un jour passé, sauté(s) : " + ", ".join(p["archivo"] for p in sautes))
+        if not dry:
+            for p in sautes:
+                p["saute"] = True
+            with open(COLA, "w", encoding="utf-8") as f:
+                json.dump(cola, f, ensure_ascii=False, indent=2)
+    pendientes = [p for p in attente if p not in sautes and (not p.get("jour") or p["jour"] <= aujourdhui)]
+    a_venir = [p for p in attente if p.get("jour") and p["jour"] > aujourdhui]
     if os.environ.get("AUTO") == "1":
         ok, raison = faut_il_publier(cola, datetime.now(timezone.utc))
         print(f"Réveil automatique : {raison}.")
         if not ok:
             return
     if not pendientes:
-        sys.exit("La file est vide : les 101 vérités sont publiées. Il faut ajouter de nouveaux Reels.")
+        if a_venir:
+            print(f"Rien à publier aujourd'hui ; prochain Reel le {a_venir[0]['jour']} ({a_venir[0]['archivo']}).")
+        else:
+            print("::warning::La file est vide : il faut ajouter de nouveaux Reels.")
+        return
     post = pendientes[0]
     url_video = f"{base_url()}/posts/{post['archivo']}"
-    dry = os.environ.get("DRY_RUN") == "1"
 
-    print(f"Suivant : {post['archivo']} ({len(pendientes)} en attente)")
+    print(f"Suivant : {post['archivo']} ({len(pendientes) + len(a_venir)} en attente)")
     print(f"Vidéo : {url_video}")
     print("Légende :\n" + post["leyenda"])
     if not comprobar_url(url_video):
@@ -166,8 +183,9 @@ def main():
     print(f"Publié sur @{yo.get('username')} : media {pub['id']}")
     marcar(cola, post, pub["id"])
 
-    if len(pendientes) - 1 < AVISO_COLA_BAJA:
-        print(f"::warning::Il reste {len(pendientes) - 1} Reels dans la file.")
+    reste = len(pendientes) - 1 + len(a_venir)
+    if reste < AVISO_COLA_BAJA:
+        print(f"::warning::Il reste {reste} Reels dans la file.")
 
 
 if __name__ == "__main__":
