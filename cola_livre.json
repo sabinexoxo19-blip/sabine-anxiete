@@ -1217,10 +1217,11 @@
     "verite": 13,
     "decor": "plaid",
     "jour": "2026-12-21",
-    "publicado": null,
+    "publicado": "2026-12-21T06:51:56Z",
     "musica": "leberch-piano-calm-525211.mp3",
     "duracion": 13.0,
-    "portada_ms": 1500
+    "portada_ms": 1500,
+    "media_id": "18153643924573813"
   },
   {
     "archivo": "f002.mp4",
