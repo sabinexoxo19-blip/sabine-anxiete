@@ -1256,10 +1256,11 @@
     "verite": 35,
     "decor": "plaid",
     "jour": "2026-12-22",
-    "publicado": null,
+    "publicado": "2026-12-22T06:51:52Z",
     "musica": "leberch-flowing-piano-606083.mp3",
     "duracion": 13.0,
-    "portada_ms": 1500
+    "portada_ms": 1500,
+    "media_id": "17962361409342627"
   },
   {
     "archivo": "f005.mp4",
