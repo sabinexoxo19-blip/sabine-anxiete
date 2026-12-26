@@ -1425,10 +1425,11 @@
     "verite": 82,
     "decor": "lit",
     "jour": "2026-12-26",
-    "publicado": null,
+    "publicado": "2026-12-26T12:22:01Z",
     "musica": "nastelbom-emotional-piano-606704.mp3",
     "duracion": 13.0,
-    "portada_ms": 1500
+    "portada_ms": 1500,
+    "media_id": "18144520546630024"
   },
   {
     "archivo": "f018.mp4",
