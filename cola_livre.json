@@ -1503,10 +1503,11 @@
     "verite": 77,
     "decor": "lit",
     "jour": "2026-12-28",
-    "publicado": null,
+    "publicado": "2026-12-28T12:22:42Z",
     "musica": "leberch-calm-piano-586711.mp3",
     "duracion": 13.0,
-    "portada_ms": 1500
+    "portada_ms": 1500,
+    "media_id": "17923580151501496"
   },
   {
     "archivo": "f024.mp4",
