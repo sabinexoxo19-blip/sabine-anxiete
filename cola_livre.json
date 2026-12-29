@@ -1529,10 +1529,11 @@
     "verite": 49,
     "decor": "plaid",
     "jour": "2026-12-29",
-    "publicado": null,
+    "publicado": "2026-12-29T06:52:05Z",
     "musica": "leberch-piano-ballad-611630.mp3",
     "duracion": 13.0,
-    "portada_ms": 1500
+    "portada_ms": 1500,
+    "media_id": "18118186552890253"
   },
   {
     "archivo": "f026.mp4",
