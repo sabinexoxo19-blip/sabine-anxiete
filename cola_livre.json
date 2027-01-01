@@ -1659,10 +1659,11 @@
     "verite": 69,
     "decor": "lit",
     "jour": "2027-01-01",
-    "publicado": null,
+    "publicado": "2027-01-01T12:21:48Z",
     "musica": "leberch-piano-ballad-611630.mp3",
     "duracion": 13.0,
-    "portada_ms": 1500
+    "portada_ms": 1500,
+    "media_id": "18137413897830694"
   },
   {
     "archivo": "f036.mp4",
