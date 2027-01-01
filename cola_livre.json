@@ -1672,10 +1672,11 @@
     "verite": 88,
     "decor": "fenetre",
     "jour": "2027-01-01",
-    "publicado": null,
+    "publicado": "2027-01-01T17:51:50Z",
     "musica": "leberch-piano-calm-525211.mp3",
     "duracion": 13.0,
-    "portada_ms": 1500
+    "portada_ms": 1500,
+    "media_id": "17922961050354775"
   },
   {
     "archivo": "f037.mp4",
