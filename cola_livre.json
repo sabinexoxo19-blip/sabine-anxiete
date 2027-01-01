@@ -1646,10 +1646,11 @@
     "verite": 92,
     "decor": "plaid",
     "jour": "2027-01-01",
-    "publicado": null,
+    "publicado": "2027-01-01T06:52:06Z",
     "musica": "leberch-flowing-piano-606083.mp3",
     "duracion": 13.0,
-    "portada_ms": 1500
+    "portada_ms": 1500,
+    "media_id": "18050067287839667"
   },
   {
     "archivo": "f035.mp4",
